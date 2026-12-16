@@ -72,8 +72,9 @@ PassStore() {
   if [[ -e .passwords.cpt ]]; then
     echo "now enter the encryption key for all of your passwords: "
     ccrypt -d .passwords.cpt
-    echo "username: $username
-password: $password" >>.password
+    echo "username: $username" >>.passwords
+    echo
+    echo "password: $password" >>.passwords
     ccrypt -e .passwords
   elif [[ -e .passwords ]]; then
     ccrypt -e .passwords
