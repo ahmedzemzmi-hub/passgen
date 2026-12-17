@@ -67,13 +67,13 @@ ns for both: " num_syms
 PassStore() {
   echo "enter the password then username: "
   read -s -p "password: " password
-  echo
+  echo -e "\n"
   read -p "username: " username
   if [[ -e .passwords.cpt ]]; then
     echo "now enter the encryption key for all of your passwords: "
     ccrypt -d .passwords.cpt
     echo "username: $username" >>.passwords
-    echo
+    echo -e "\n"
     echo "password: $password" >>.passwords
     ccrypt -e .passwords
   elif [[ -e .passwords ]]; then
@@ -88,7 +88,7 @@ creat it yourself at the same dir as this script by running:
 
 PassList() {
   echo "enter your key: "
-  ccat .passwords.cpt
+  ccrypt -c .passwords.cpt
 }
 
 PassEdit() {
