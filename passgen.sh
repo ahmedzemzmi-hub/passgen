@@ -81,7 +81,8 @@ PassStore() {
   else
     echo "passwords file doesn't exist"
     echo "try running the second option again or
-creat it yourself at the same dir as this script"
+creat it yourself at the same dir as this script by running:
+    touch .passwords"
   fi
 }
 
